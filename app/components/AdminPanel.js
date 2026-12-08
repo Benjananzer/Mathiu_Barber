@@ -2,60 +2,71 @@
 import { useState } from 'react';
 import { CONFIG } from '@/lib/config';
 
+const iniciales = (u) => ((u.nombre?.[0] || u.email[0]) + (u.apellido?.[0] || '')).toUpperCase();
+
 export default function AdminPanel() {
   const [q, setQ] = useState('');
   const [lista, setLista] = useState(null);
-  const [msg, setMsg] = useState('');
+  const [msg, setMsg] = useState({ t: '', ok: true });
   const [custom, setCustom] = useState({});
 
   async function buscar(e) {
     e?.preventDefault();
-    setMsg('');
+    setMsg({ t: '', ok: true });
+    if (q.trim().length < 2) return setMsg({ t: 'Escribí al menos 2 letras.', ok: false });
     const r = await fetch(`/api/admin/usuarios?q=${encodeURIComponent(q)}`);
     const j = await r.json();
-    if (!r.ok) return setMsg(j.error || 'Error');
+    if (!r.ok) return setMsg({ t: j.error || 'Error', ok: false });
     setLista(j.usuarios);
-    if (q.trim().length < 2) setMsg('Escribí al menos 2 letras.');
   }
 
   async function mover(u, body, texto) {
-    setMsg('');
+    setMsg({ t: '', ok: true });
     const r = await fetch('/api/admin/puntos', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ userId: u.id, ...body }),
     });
     const j = await r.json();
-    if (!r.ok) return setMsg(j.error || 'Error');
+    if (!r.ok) return setMsg({ t: j.error || 'Error', ok: false });
     setLista((l) => l.map((x) => (x.id === u.id ? { ...x, puntos: j.puntos } : x)));
-    setMsg(`${texto} · ${u.nombre || u.email} ahora tiene ${j.puntos} puntos.`);
+    setCustom((c) => ({ ...c, [u.id]: '' }));
+    setMsg({ t: `${texto}. ${u.nombre || u.email} ahora tiene ${j.puntos} puntos.`, ok: true });
   }
 
   return (
     <div>
-      <form onSubmit={buscar} className="fila" style={{ marginBottom: 16 }}>
-        <input type="text" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar por nombre, correo o teléfono" style={{ flex: 1, minWidth: 220, marginTop: 0 }} />
+      <form onSubmit={buscar} className="buscador">
+        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Nombre, apellido, teléfono o correo" />
         <button className="btn rojo">Buscar</button>
       </form>
-      {msg && <p className="ok" role="status">{msg}</p>}
-      {lista && lista.length === 0 && <p className="suave">No encontramos cuentas. El cliente tiene que iniciar sesión al menos una vez.</p>}
-      <div className="lista">
+      {msg.t && <p className={msg.ok ? 'ok' : 'error'} role="status" style={{ marginTop: 10 }}>{msg.t}</p>}
+      {lista && lista.length === 0 && <p className="suave" style={{ marginTop: 14 }}>No encontramos cuentas. El cliente tiene que crear su cuenta en la página primero.</p>}
+
+      <div className="clientes">
         {lista?.map((u) => (
-          <div className="item" key={u.id}>
-            <div>
-              <b>{[u.nombre, u.apellido].filter(Boolean).join(' ') || '(sin nombre)'}</b>
-              <div className="suave" style={{ fontSize: '.85rem' }}>{u.email}{u.telefono ? ` · ${u.telefono}` : ''}</div>
+          <div className="cliente" key={u.id}>
+            <div className="cliente-top">
+              <span className="avatar">{iniciales(u)}</span>
+              <div className="cliente-datos">
+                <b>{[u.nombre, u.apellido].filter(Boolean).join(' ') || '(sin nombre)'}</b>
+                <span className="suave">{u.email}{u.telefono ? ` · ${u.telefono}` : ''}</span>
+              </div>
+              <span className="pts-badge"><b>{u.puntos}</b> pts</span>
             </div>
-            <div className="fila" style={{ alignItems: 'center' }}>
-              <b style={{ fontSize: '1.3rem' }}>{u.puntos} pts</b>
-              <button className="btn chico" onClick={() => mover(u, { delta: -1 }, 'Restado 1')}>−1</button>
-              {[1, 2, 3].map((n) => (
-                <button key={n} className="btn chico rojo" onClick={() => mover(u, { delta: n, motivo: 'tarjeta física' }, `Sumados ${n}`)}>+{n}</button>
-              ))}
-              <input type="number" min="-20" max="20" placeholder="±" style={{ width: 64, marginTop: 0 }}
-                value={custom[u.id] ?? ''} onChange={(e) => setCustom({ ...custom, [u.id]: e.target.value })} />
-              <button className="btn chico" onClick={() => mover(u, { delta: Number(custom[u.id]), motivo: 'tarjeta física' }, 'Ajustado')} disabled={!custom[u.id]}>Aplicar</button>
+            <div className="cliente-acciones">
+              <div className="btn-grupo">
+                {[1, 2, 3].map((n) => (
+                  <button key={n} className="btn chico rojo" onClick={() => mover(u, { delta: n, motivo: 'tarjeta física' }, `Sumaste ${n}`)}>+{n}</button>
+                ))}
+                <button className="btn chico" onClick={() => mover(u, { delta: -1 }, 'Restaste 1')}>−1</button>
+              </div>
+              <div className="btn-grupo">
+                <input type="number" min="-20" max="20" placeholder="±" aria-label="Cantidad de puntos"
+                  value={custom[u.id] ?? ''} onChange={(e) => setCustom({ ...custom, [u.id]: e.target.value })} />
+                <button className="btn chico" disabled={!custom[u.id]} onClick={() => mover(u, { delta: Number(custom[u.id]), motivo: 'tarjeta física' }, 'Ajuste aplicado')}>Aplicar</button>
+              </div>
               {u.puntos >= CONFIG.puntos.gratis && (
-                <button className="btn chico" onClick={() => confirm('¿Canjear corte gratis?') && mover(u, { canje: true }, 'Corte gratis canjeado')}>Canjear gratis</button>
+                <button className="btn chico" onClick={() => confirm('¿Canjear corte gratis?') && mover(u, { canje: true }, 'Corte gratis canjeado')}>Canjear corte gratis</button>
               )}
             </div>
           </div>

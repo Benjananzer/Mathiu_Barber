@@ -7,6 +7,7 @@ import { emailValido, soloDigitos, validarHorario, vencerPendientes, cerrarTurno
 import { getPrecios } from '@/lib/horarios';
 import { pesos, precioFinal } from '@/lib/format';
 import { enviarMail, plantilla, esc } from '@/lib/mail';
+import { sincronizarWallet } from '@/lib/wallet';
 
 const err = (msg, status = 400) => NextResponse.json({ error: msg }, { status });
 
@@ -75,6 +76,7 @@ export async function POST(req) {
   // Se descuentan los puntos al pedir el turno; si no se confirma o se cancela, se devuelven
   if (costo > 0) {
     await sql`insert into puntos_mov (user_id, delta, motivo) values (${usuario.id}, ${-costo}, ${'canje en turno #' + id})`;
+    await sincronizarWallet(usuario.id);
     if ((await puntosDe(usuario.id)) < 0) {
       await cerrarTurno(id, 'cancelado');
       return err('No tenés puntos suficientes para ese canje.');

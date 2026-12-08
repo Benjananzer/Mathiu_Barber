@@ -5,6 +5,7 @@ import PuntosCard from '../components/PuntosCard';
 import { getUsuario, puntosDe } from '@/lib/auth';
 import { sql } from '@/lib/db';
 import { CONFIG } from '@/lib/config';
+import { sincronizarWallet } from '@/lib/wallet';
 
 export const dynamic = 'force-dynamic';
 
@@ -27,6 +28,7 @@ export default async function Qr({ searchParams }) {
       detalle = `Podés sumar un punto por visita (uno cada ${h} horas).`;
     } else {
       await sql`insert into puntos_mov (user_id, delta, motivo) values (${usuario.id}, 1, 'qr')`;
+      await sincronizarWallet(usuario.id);
       titulo = '¡Punto sumado!';
       detalle = 'Gracias por venir.';
       ok = true;

@@ -2,7 +2,7 @@ import { redirect } from 'next/navigation';
 import { headers } from 'next/headers';
 import QRCode from 'qrcode';
 import Header from '../../components/Header';
-import { getUsuario } from '@/lib/auth';
+import { getUsuario, urlPublica } from '@/lib/auth';
 import { CONFIG } from '@/lib/config';
 
 export const dynamic = 'force-dynamic';
@@ -10,7 +10,7 @@ export const dynamic = 'force-dynamic';
 export default async function AdminQr() {
   const usuario = await getUsuario();
   if (usuario?.role !== 'admin') redirect('/');
-  const base = process.env.APP_URL || `https://${headers().get('host')}`;
+  const base = urlPublica(headers());
   const url = `${base}/qr?k=${process.env.QR_SECRET || ''}`;
   const svg = await QRCode.toString(url, { type: 'svg', margin: 0, color: { dark: '#000000', light: '#f2f0eb' } });
 

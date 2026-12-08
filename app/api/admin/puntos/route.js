@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { sql } from '@/lib/db';
 import { CONFIG } from '@/lib/config';
 import { getUsuario, puntosDe } from '@/lib/auth';
+import { sincronizarWallet } from '@/lib/wallet';
 
 export async function POST(req) {
   const admin = await getUsuario();
@@ -30,5 +31,6 @@ export async function POST(req) {
   }
 
   await sql`insert into puntos_mov (user_id, delta, motivo, creado_por) values (${userId}, ${delta}, ${motivo}, ${admin.id})`;
+  await sincronizarWallet(userId);
   return NextResponse.json({ ok: true, puntos: await puntosDe(userId) });
 }

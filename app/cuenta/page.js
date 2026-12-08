@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Header from '../components/Header';
 import PuntosCard from '../components/PuntosCard';
 import DatosCuenta from '../components/DatosCuenta';
+import { walletGoogleListo } from '@/lib/wallet';
 import { getUsuario, puntosDe } from '@/lib/auth';
 import { sql } from '@/lib/db';
 import { CONFIG } from '@/lib/config';
@@ -46,6 +47,9 @@ export default async function Cuenta() {
                 <span className={`estado ${puntos >= gratis ? 'confirmado' : ''}`}>{puntos >= gratis ? 'Desbloqueado' : 'Bloqueado'}</span>
               </div>
               <p className="aviso">Escaneá el QR del mostrador en cada visita y se suma un punto.</p>
+              {walletGoogleListo() && (
+                <a href="/api/wallet/google" className="btn rojo" style={{ width: '100%', marginTop: 12 }}>Agregar a Google Wallet</a>
+              )}
             </div>
           </div>
 

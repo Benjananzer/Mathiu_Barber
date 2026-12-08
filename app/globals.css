@@ -241,3 +241,30 @@ code { background: #222; padding: 1px 6px; border-radius: 6px; font-size: .85em;
   .pagina { padding: 32px 0 64px; }
   .trabajos { grid-template-columns: repeat(2, 1fr); gap: 10px; }
 }
+
+/* ---------- panel del barbero ---------- */
+.admin-tabs { display: flex; gap: 4px; overflow-x: auto; border-bottom: 1px solid var(--line); margin-bottom: 28px; scrollbar-width: none; }
+.admin-tabs::-webkit-scrollbar { display: none; }
+.admin-tabs .tab { display: inline-flex; align-items: center; gap: 8px; padding: 12px 16px; color: var(--suave); text-decoration: none; white-space: nowrap; font-weight: 500; font-size: .95rem; border-bottom: 3px solid transparent; margin-bottom: -1px; transition: color .15s, border-color .15s; }
+.admin-tabs .tab:hover { color: var(--texto); }
+.admin-tabs .tab.on { color: var(--texto); border-bottom-color: var(--rojo); }
+.admin-tabs .tab.on svg { color: var(--coral); }
+.admin-2col { display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px; align-items: start; }
+@media (max-width: 900px) { .admin-2col { grid-template-columns: 1fr; } }
+.card-t { font-size: 1.4rem; margin-bottom: 8px; }
+.buscador { display: flex; gap: 10px; }
+.buscador input { margin-top: 0; flex: 1; min-width: 0; }
+.clientes { display: grid; gap: 12px; margin-top: 18px; }
+.cliente { background: #101010; border: 1px solid var(--line); border-radius: 16px; padding: 14px; }
+.cliente-top { display: flex; align-items: center; gap: 12px; }
+.avatar { flex: none; width: 42px; height: 42px; border-radius: 50%; background: var(--rojo); display: grid; place-items: center; font: 400 1.1rem var(--display); letter-spacing: .03em; }
+.cliente-datos { flex: 1; min-width: 0; display: grid; }
+.cliente-datos b, .cliente-datos span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cliente-datos span { font-size: .85rem; }
+.pts-badge { flex: none; background: #1d1d1d; border: 1px solid var(--line); border-radius: 12px; padding: 6px 12px; font-size: .8rem; color: var(--suave); text-align: center; }
+.pts-badge b { display: block; font: 400 1.5rem/1 var(--display); color: var(--coral); }
+.cliente-acciones { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); align-items: center; }
+.btn-grupo { display: flex; gap: 6px; align-items: center; }
+.btn-grupo input { width: 70px; margin-top: 0; padding: 8px 10px; }
+.stat { transition: border-color .15s; }
+.stat:hover { border-color: #3a3a3a; }
