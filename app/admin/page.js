@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Header from '../components/Header';
 import AdminNav from '../components/AdminNav';
 import AdminPanel from '../components/AdminPanel';
+import ProbarMail from '../components/ProbarMail';
 import { getUsuario } from '@/lib/auth';
 import { sql } from '@/lib/db';
 import { CONFIG } from '@/lib/config';
@@ -44,6 +45,8 @@ export default async function Admin() {
           <div className="stat"><span className="suave">Ganado este mes</span><b>{pesos(mesG[0].t)}</b></div>
           <div className="stat"><span className="suave">Clientes con cuenta</span><b>{cli[0].n}</b></div>
         </div>
+
+        <ProbarMail />
 
         <div className="admin-2col">
           <section className="card" id="puntos">
