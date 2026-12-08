@@ -79,7 +79,7 @@ export default function HorariosPanel({ inicial, bloqueosIniciales, preciosInici
   }
 
   return (
-    <div style={{ display: 'grid', gap: 32, gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', alignItems: 'start' }}>
+    <div style={{ display: 'grid', gap: 32, gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', alignItems: 'start' }}>
       <section className="card" style={{ padding: 26 }}>
         <h3 style={{ fontSize: '1.5rem', marginBottom: 6 }}>Horario de atención</h3>
         <p className="suave" style={{ marginTop: 0 }}>Los cambios valen para los turnos nuevos. Los turnos ya pedidos no se modifican.</p>

@@ -268,3 +268,53 @@ code { background: #222; padding: 1px 6px; border-radius: 6px; font-size: .85em;
 .btn-grupo input { width: 70px; margin-top: 0; padding: 8px 10px; }
 .stat { transition: border-color .15s; }
 .stat:hover { border-color: #3a3a3a; }
+
+/* ---------- celular: segunda pasada ---------- */
+body { overflow-x: clip; }
+img, video { max-width: 100%; }
+.item span, .cliente-datos, .stat b { overflow-wrap: anywhere; }
+.trabajos-admin { grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
+.stats { grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); }
+input[type=date], input[type=month], input[type=time] { min-height: 46px; display: block; -webkit-appearance: none; appearance: none; }
+
+/* botón de "elegir archivo" con el estilo de la página */
+input[type=file] { cursor: pointer; color: var(--suave); }
+input[type=file]::file-selector-button { margin-right: 14px; padding: 9px 18px; border: 0; border-radius: 999px; background: var(--rojo); color: #fff; font: 600 .9rem var(--body); cursor: pointer; }
+input[type=file]:hover::file-selector-button { filter: brightness(1.12); }
+
+@media (max-width: 720px) {
+  .wrap { padding: 0 14px; }
+  main.pagina h2 { font-size: 2rem; }
+  .card { padding: 18px; }
+  .admin-tabs { margin-left: -14px; margin-right: -14px; padding: 0 8px; }
+  .admin-tabs .tab { padding: 12px 12px; font-size: .9rem; }
+  .cab { flex-direction: column; gap: 12px; }
+  .cab > .fila, .cab > div.fila { width: 100%; }
+  .cab .btn { flex: 1 1 auto; }
+  .stats { gap: 10px; }
+  .stat { padding: 14px; }
+  .buscador { flex-direction: column; }
+  .buscador .btn { width: 100%; }
+  .cliente-top { flex-wrap: wrap; }
+  .cliente-acciones { flex-direction: column; align-items: stretch; }
+  .btn-grupo { flex-wrap: wrap; }
+  .btn-grupo .btn { flex: 1 1 56px; }
+  .btn-grupo input { flex: 1 1 80px; width: auto; }
+  .item { padding: 12px 14px; }
+  .item > .fila, .item > .btn { width: 100%; }
+  .trabajos-admin { grid-template-columns: 1fr; }
+  .tarjeta .in { padding: 16px; }
+  .tarjeta .top { gap: 10px; }
+  .tarjeta .top img { width: 42px; height: 42px; }
+  .tarjeta .top > div:nth-child(2) { min-width: 0; }
+  .tarjeta .top h3 { font-size: 1.25rem; }
+  .tarjeta .pts { font-size: 2.2rem; }
+  .sellos { gap: 10px; padding: 14px; }
+  .modal-grande { font-size: 1.05rem; }
+  .visor img, .visor video { max-height: 68vh; }
+  .afiche { padding: 22px 16px; }
+  .afiche h2 { font-size: 2.2rem; }
+  .afiche .qr { width: min(280px, 100%); }
+  .resumen dl { grid-template-columns: auto 1fr; }
+  footer .wrap { flex-direction: column; }
+}

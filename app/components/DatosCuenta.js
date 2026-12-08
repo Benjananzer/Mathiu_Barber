@@ -25,7 +25,7 @@ export default function DatosCuenta({ usuario }) {
   }
 
   return (
-    <div style={{ display: 'grid', gap: 24, gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))' }}>
+    <div style={{ display: 'grid', gap: 24, gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))' }}>
       <form className="card" onSubmit={guardar}>
         <h3 style={{ fontSize: '1.3rem', marginBottom: 14 }}>Mis datos</h3>
         <div className="campos">

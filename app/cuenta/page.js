@@ -33,7 +33,7 @@ export default async function Cuenta() {
         </div>
         <p className="suave">{usuario.email}</p>
 
-        <div style={{ display: 'grid', gap: 32, gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', marginTop: 24 }}>
+        <div style={{ display: 'grid', gap: 32, gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', marginTop: 24 }}>
           <div>
             <PuntosCard puntos={puntos} />
             <div className="card" style={{ marginTop: 16, maxWidth: 420 }}>

@@ -55,7 +55,7 @@ export default async function Home() {
       </section>
 
       <section id="puntos" className="alt">
-        <div className="wrap" style={{ display: 'grid', gap: 32, gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', alignItems: 'center' }}>
+        <div className="wrap" style={{ display: 'grid', gap: 32, gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', alignItems: 'center' }}>
           <div>
             <h2>Tus puntos</h2>
             <p className="suave" style={{ maxWidth: '44ch' }}>
