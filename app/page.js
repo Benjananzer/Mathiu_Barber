@@ -7,6 +7,7 @@ import { getUsuario, puntosDe } from '@/lib/auth';
 import { diasDisponibles } from '@/lib/fechas';
 import { getHorario, getBloqueos, getPrecios } from '@/lib/horarios';
 import { getTrabajos } from '@/lib/trabajos';
+import { pesos } from '@/lib/format';
 import { CONFIG } from '@/lib/config';
 
 export const dynamic = 'force-dynamic';
@@ -28,6 +29,11 @@ export default async function Home() {
             <p className="coral">Barbería · {CONFIG.ciudad.replace(' · ', ', ')}</p>
             <h1>{CONFIG.nombre}</h1>
             <p>Cortes, fades y barba. Sacá tu turno online, juntá puntos en cada visita y llevate un corte gratis.</p>
+            <ul className="pills">
+              <li>Turnos online</li>
+              <li>Puntos en cada visita</li>
+              <li>{CONFIG.ciudad.replace(' · ', ', ')}</li>
+            </ul>
             <div className="fila" style={{ justifyContent: 'inherit' }}>
               <a href="#turnos" className="btn rojo">Sacar turno</a>
               <a href="#trabajos" className="btn">Ver trabajos</a>
@@ -41,6 +47,21 @@ export default async function Home() {
           <div><b>1</b><h3>Elegí tu turno</h3><p>Servicio, día y horario, todo desde el celular.</p></div>
           <div><b>2</b><h3>Confirmalo por mail</h3><p>Te llega un correo y con un toque queda reservado.</p></div>
           <div><b>3</b><h3>Sumá puntos</h3><p>{CONFIG.puntos.descuento} puntos: 10% off · {CONFIG.puntos.gratis} puntos: corte gratis.</p></div>
+        </div>
+      </section>
+
+      <section id="servicios">
+        <div className="wrap">
+          <h2>Servicios</h2>
+          <p className="suave" style={{ margin: '12px 0 0' }}>Elegí lo que necesitás y reservá tu horario.</p>
+          <div className="servicios">
+            {CONFIG.servicios.map((s) => (
+              <a key={s.id} href="#turnos" className="servicio">
+                <span><h3>{s.nombre}</h3><p>{s.desc}</p></span>
+                <b>{pesos(precios[s.id] ?? s.precio)}</b>
+              </a>
+            ))}
+          </div>
         </div>
       </section>
 

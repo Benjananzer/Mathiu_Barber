@@ -9,6 +9,7 @@ import { sql } from '@/lib/db';
 import { CONFIG } from '@/lib/config';
 import { aISO, hoyAR, sumarDias, partesAR, fechaLarga } from '@/lib/fechas';
 import { vencerPendientes } from '@/lib/turnos';
+import { walletGoogleListo } from '@/lib/wallet';
 import { pesos } from '@/lib/format';
 
 export const dynamic = 'force-dynamic';
@@ -47,6 +48,10 @@ export default async function Admin() {
         </div>
 
         <ProbarMail />
+        <div className="fila" style={{ marginBottom: 28 }}>
+          <span className={`estado ${walletGoogleListo() ? 'confirmado' : ''}`}>Google Wallet: {walletGoogleListo() ? 'activo' : 'sin configurar'}</span>
+          <span className={`estado ${process.env.BLOB_READ_WRITE_TOKEN ? 'confirmado' : ''}`}>Fotos y videos: {process.env.BLOB_READ_WRITE_TOKEN ? 'activo' : 'sin configurar'}</span>
+        </div>
 
         <div className="admin-2col">
           <section className="card" id="puntos">
