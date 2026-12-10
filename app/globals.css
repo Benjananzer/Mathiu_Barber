@@ -339,3 +339,19 @@ input[type=file]:hover::file-selector-button { filter: brightness(1.12); }
 .afiche { margin-top: 8px; }
 @media print { .afiche { border: 0; max-width: none; width: 100%; } .afiche .qr { width: 60%; } main.pagina { padding: 0; } }
 @media (max-width: 720px) { .servicio { padding: 20px 18px 18px 22px; } .servicio b { font-size: 1.7rem; } }
+
+/* ---------- arreglo: nada puede ser más ancho que la pantalla ---------- */
+/* en una grilla, un hijo con contenido ancho (como la fila de días) estiraba toda la columna */
+.turnos-grid { grid-template-columns: minmax(0, 1fr) 340px; }
+.turnos-grid > *, .admin-2col > * { min-width: 0; }
+.dias { max-width: 100%; }
+@media (max-width: 900px) {
+  .turnos-grid, .admin-2col { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  .hero .wrap, .pasos { grid-template-columns: minmax(0, 1fr); }
+  .pills { justify-content: center; }
+}
+@media (max-width: 560px) {
+  .campos, .pagos { grid-template-columns: minmax(0, 1fr); }
+}
